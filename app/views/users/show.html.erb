@@ -1,0 +1,18 @@
+<div class="user-avatar">
+    <% if current_user.avatar_url.present? %>
+     <%= image_tag current_user.avatar_url,
+        alt: "Profile picture",
+        size: "50x50",
+        class: "avatar" %>
+    <% end %>
+</div>
+
+<div class="user-information-box">
+    <%= current_user.email %>
+    <% current_user.posts.each do |post|%>
+        <div><%= post.body %></div>
+    <% end %>
+    <% current_user.comments.each do |comment|%>
+        <div><%= comment.body %></div>
+    <% end %>
+</div>

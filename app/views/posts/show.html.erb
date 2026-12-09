@@ -1,0 +1,31 @@
+<h1><%= @post.head%></h1>
+<div><%= @post.body %></div>
+<br>
+Likes: <%= @post.likes.count %>
+<% if !current_user.likes.map(&:post).include?(@post)%>
+    <%= button_to "Like", post_likes_path(@post) %>
+<% else %>
+    <div>You Liked this Post!</div>
+<% end %>
+<br>
+Comments: 
+<br>
+<% @post.comments.each do |comment| %>
+---------------------------------------------------
+<br>
+    From: <%= comment.commenter.email %>
+    <br>
+     <%= comment.body %>
+     <br>
+     ---------------------------------------------------
+    <br>
+<% end %>
+<%= form_with model: [ @post, @newComment] do |form| %>
+    <%= form.label :body, "Comment:" %>
+    <br>
+    <%= form.text_area :body %>
+    <br>
+    <%= form.submit "Comment" %>
+<% end %>
+
+<%= link_to "Back", posts_path %>

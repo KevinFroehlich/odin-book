@@ -1,0 +1,17 @@
+<h1>Profile:</h1>
+<br>
+<%= image_tag @profile.avatar,  alt: "Profile picture",
+        size: "50x50",
+        class: "avatar" %>
+<br>
+Gender: <%= @profile.name %>
+<br>
+Gender: <%= @profile.gender %>
+<br>
+Country: <%= @profile.country %>
+<br>
+Postal Code: <%= @profile.postal_code %>
+<br>
+Email: <%= current_user.email %>
+<br>
+<%= link_to "Back", users_show_path(current_user) %>

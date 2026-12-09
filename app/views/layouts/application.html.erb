@@ -22,7 +22,12 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-
+  <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+<% flash.each do |type, message| %>
+  <div class="flash <%= type %>">
+    <%= message %>
+  </div>
+<% end %>
   <body>
     <%= yield %>
   </body>

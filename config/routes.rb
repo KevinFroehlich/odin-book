@@ -1,7 +1,22 @@
 Rails.application.routes.draw do
-  get "users/show"
   root "users#show"
-  get "test/index"
+  get "users/show"
+  get "users/index"
+  resources :posts do
+    resources :likes, only: [ :create ]
+    resources :comments
+  end
+  resources :follow_requests do
+    member do
+      patch :accept
+      patch :reject
+    end
+  end
+
+  resources :profiles
+
+
+
   devise_for :users, controllers: {
   omniauth_callbacks: "users/omniauth_callbacks"
 }

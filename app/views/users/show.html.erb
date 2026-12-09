@@ -1,5 +1,9 @@
 <div class="user-avatar">
-    <% if current_user.avatar_url.present? %>
+    <% if current_user.profile && current_user.profile.avatar.attached? %>
+        <%= image_tag current_user.profile.avatar,  alt: "Profile picture",
+        size: "50x50",
+        class: "avatar" %>
+    <% elsif current_user.avatar_url.present? %>
      <%= image_tag current_user.avatar_url,
         alt: "Profile picture",
         size: "50x50",
@@ -9,10 +13,13 @@
 
 <div class="user-information-box">
     <%= current_user.email %>
-    <% current_user.posts.each do |post|%>
-        <div><%= post.body %></div>
-    <% end %>
-    <% current_user.comments.each do |comment|%>
-        <div><%= comment.body %></div>
-    <% end %>
 </div>
+
+<%= button_to "View Posts", posts_path, method: :get %>
+<%= button_to "Create Post", new_post_path, method: :get %>
+<% if !current_user.profile %>
+<%= button_to "Create Profile", new_profile_path, method: :get %>
+<% else %>
+<%= link_to "View Profile", profile_path(current_user.profile) %>
+<% end %>
+<%= link_to "View all Users", users_index_path %>

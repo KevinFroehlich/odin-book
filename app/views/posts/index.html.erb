@@ -1,0 +1,47 @@
+<h1>Your Posts:</h1>
+<% if !@posts.empty? %>
+    <div>
+        <% @posts.each do |post| %>
+        __________________________________
+        <br>
+            Title:
+            <br>
+             <%= link_to "#{post.head}", post_path(post)  %>
+             <br>
+             <br>
+            __________________________________
+        <% end %>
+    </div>
+<% else %>
+    <div>You haven't made any posts yet.</div>
+<% end %>
+
+<h1>Posts from people you follow: </h1>
+<% if !@followed_users_posts.empty? %>
+    <% @followed_users_posts.each do |post| %>
+    __________________________________
+    <br>
+        Created by: <%= post.creator.email %>
+        <br>
+        Title: <%= post.head %>
+        <br>
+        Content: <%= post.body %>
+        <br>
+        Likes: <%= post.like.count %>
+        <br>
+        Comments: <% post.comments.each do |comment| %>
+                    Commenter: <%= comment.commenter.email %>
+                    Comment: <%= comment.body %>
+                    <br>
+                <% end %>
+
+        <br>
+        __________________________________
+        <br>
+    <% end %>
+<% else %>
+    <div>People you follow haven't made any posts yet.</div>
+    <br>
+<% end %>
+
+<%= link_to "back", users_show_path(current_user) %>

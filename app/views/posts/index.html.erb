@@ -2,7 +2,6 @@
 <% if !@posts.empty? %>
     <div>
         <% @posts.each do |post| %>
-        __________________________________
         <br>
             Title:
             <br>
@@ -19,7 +18,6 @@
 <h1>Posts from people you follow: </h1>
 <% if !@followed_users_posts.empty? %>
     <% @followed_users_posts.each do |post| %>
-    __________________________________
     <br>
         Created by: <%= post.creator.email %>
         <br>
@@ -27,7 +25,7 @@
         <br>
         Content: <%= post.body %>
         <br>
-        Likes: <%= post.like.count %>
+        Likes: <%= post.likes.count %>
         <br>
         Comments: <% post.comments.each do |comment| %>
                     Commenter: <%= comment.commenter.email %>

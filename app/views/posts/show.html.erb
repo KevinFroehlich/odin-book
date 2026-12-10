@@ -8,9 +8,14 @@ Likes: <%= @post.likes.count %>
     <div>You Liked this Post!</div>
 <% end %>
 <br>
+<% if current_user == @post.creator %>
+    <%= link_to "Edit Post", edit_post_path(@post) %>
+<% end %>
+<br>
 Comments: 
 <br>
 <% @post.comments.each do |comment| %>
+<div data-controller="comments" >
 ---------------------------------------------------
 <br>
     From: <%= comment.commenter.email %>
@@ -18,8 +23,28 @@ Comments:
      <%= comment.body %>
      <br>
      ---------------------------------------------------
+     <% if comment.commenter == current_user %>
+      <button data-action="click->comments#toggle">
+      Edit Comment
+    </button>
+<% end %>
+
+<div data-comments-target="form" hidden >
+    <%= form_with model: [@post, comment] do |form| %>
+        <h1>Edit your Comment: </h1>
+        <%= form.label :body, "Title:"%>
+        <br>
+        <%= form.text_field :body %>
+        <br>
+        <%= form.submit %>
+    <% end %>
+</div>
+</div>
     <br>
 <% end %>
+
+
+</div>
 <%= form_with model: [ @post, @newComment] do |form| %>
     <%= form.label :body, "Comment:" %>
     <br>

@@ -1,7 +1,7 @@
 class PostsController < ApplicationController
   def index
     @posts = current_user.posts
-    @followed_users_posts = current_user.sent_follow_requests.accepted.map(&:followed).map(&:posts)
+    @followed_users_posts = current_user.sent_follow_requests.accepted.map(&:followed).flat_map(&:posts)
   end
   def show
     @post = Post.find(params[:id])
@@ -18,6 +18,19 @@ class PostsController < ApplicationController
       redirect_to posts_path
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+    @post = Post.find(params[:id])
+  end
+
+  def update
+    @post = Post.find(params[:id])
+    if @post.update(post_params)
+      redirect_to @post
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 

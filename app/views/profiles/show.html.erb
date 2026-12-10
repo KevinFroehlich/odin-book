@@ -14,4 +14,5 @@ Postal Code: <%= @profile.postal_code %>
 <br>
 Email: <%= current_user.email %>
 <br>
+<%= link_to "Edit Profile", edit_profile_path(@profile)%>
 <%= link_to "Back", users_show_path(current_user) %>

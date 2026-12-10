@@ -16,6 +16,19 @@ class ProfilesController < ApplicationController
     end
   end
 
+  def edit
+    @profile = current_user.profile
+  end
+
+  def update
+    @profile = current_user.profile
+    if @profile.update(profile_params)
+      redirect_to @profile
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
   def profile_params
     params.expect([ profile: [ :name, :country, :gender, :avatar, :postal_code ] ])

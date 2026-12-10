@@ -1,0 +1,25 @@
+<h1>Edit your Profile: </h1>
+<%= form_with model: @profile do |form| %>
+    <%= form.label :avatar %>
+    <br>
+    <%= form.file_field :avatar %>
+    <br>
+    <%= form.label :name %>
+    <br>
+    <%= form.text_field :name %>
+    <br>
+    <%= form.label :gender %>
+    <br>
+    <%= form.text_field :gender %>
+    <br>
+    <%= form.label :postal_code %>
+    <br>
+    <%= form.number_field :postal_code %>
+    <br>
+    <%= form.label :country %>
+    <br>
+    <%= form.text_field :country %>
+    <br>
+    <%= form.submit %>
+<% end %>
+<%= link_to "Back", users_show_path(current_user) %>

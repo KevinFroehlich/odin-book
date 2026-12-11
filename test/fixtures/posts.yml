@@ -2,6 +2,10 @@
 
 one:
   body: MyText
+  head: myTitle
+  creator: two
 
 two:
   body: MyText
+  head: myTitle
+  creator: one

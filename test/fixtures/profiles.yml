@@ -5,9 +5,12 @@ one:
   name: MyString
   country: MyString
   postal_code: 1
+  gender: female
 
 two:
   user: two
   name: MyString
   country: MyString
   postal_code: 1
+  gender: male
+ 

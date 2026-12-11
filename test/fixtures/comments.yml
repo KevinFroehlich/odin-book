@@ -2,6 +2,10 @@
 
 one:
   body: MyText
+  commenter: one
+  commentable: one
 
 two:
   body: MyText
+  commenter: one
+  commentable: one

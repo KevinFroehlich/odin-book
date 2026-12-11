@@ -1,8 +1,10 @@
 <h1>Profile:</h1>
 <br>
-<%= image_tag @profile.avatar,  alt: "Profile picture",
-        size: "50x50",
-        class: "avatar" %>
+<% if @profile.avatar.attached? %>
+        <%= image_tag @profile.avatar,  alt: "Profile picture",
+                size: "50x50",
+                class: "avatar" %>
+<% end %>
 <br>
 Gender: <%= @profile.name %>
 <br>

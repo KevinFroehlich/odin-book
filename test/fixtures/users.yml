@@ -4,8 +4,12 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
-#
-two: {}
+one:
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
+  email: test@test.at
+
+two:
+  email: test@test2.at
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
+
 # column: value

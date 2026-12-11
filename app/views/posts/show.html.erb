@@ -2,7 +2,7 @@
 <div><%= @post.body %></div>
 <br>
 Likes: <%= @post.likes.count %>
-<% if !current_user.likes.map(&:post).include?(@post)%>
+<% if !current_user.likes.map(&:likable).include?(@post)%>
     <%= button_to "Like", post_likes_path(@post) %>
 <% else %>
     <div>You Liked this Post!</div>
@@ -10,6 +10,7 @@ Likes: <%= @post.likes.count %>
 <br>
 <% if current_user == @post.creator %>
     <%= link_to "Edit Post", edit_post_path(@post) %>
+    <%= button_to "Delete Post", post_path(@post), method: :delete %>
 <% end %>
 <br>
 Comments: 
@@ -23,11 +24,13 @@ Comments:
      <%= comment.body %>
      <br>
      ---------------------------------------------------
-     <% if comment.commenter == current_user %>
-      <button data-action="click->comments#toggle">
-      Edit Comment
-    </button>
-<% end %>
+    <% if comment.commenter == current_user %>
+    <%= button_to "Delete Comment", post_comment_path(@post,comment), method: :delete %>
+        <button data-action="click->comments#toggle">
+          Edit Comment
+        </button>
+    
+    <% end %>
 
 <div data-comments-target="form" hidden >
     <%= form_with model: [@post, comment] do |form| %>

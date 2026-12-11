@@ -2,7 +2,7 @@ class User < ApplicationRecord
   after_create :send_welcome_email
 
   has_one :profile
-
+  has_many :pictures, foreign_key: :creator_id
   has_many :sent_follow_requests, foreign_key: :follower_id, class_name: "FollowRequest"
   has_many :received_follow_requests, foreign_key: :followed_id, class_name: "FollowRequest"
 

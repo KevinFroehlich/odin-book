@@ -1,7 +1,7 @@
 class PostsController < ApplicationController
   def index
-    @posts = current_user.posts
-    @followed_users_posts = current_user.sent_follow_requests.accepted.map(&:followed).flat_map(&:posts)
+    @posts_and_pictures = (current_user.posts.to_a + current_user.pictures.to_a).sort_by(&:created_at).reverse
+    @followed_users_posts_and_pictures = (current_user.sent_follow_requests.accepted.map(&:followed).flat_map(&:posts).to_a + current_user.sent_follow_requests.accepted.map(&:followed).flat_map(&:pictures).to_a).sort_by(&:created_at).reverse
   end
   def show
     @post = Post.find(params[:id])
@@ -32,6 +32,12 @@ class PostsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @post = Post.find(params[:id])
+    @post.destroy!
+    redirect_to posts_path
   end
 
   private

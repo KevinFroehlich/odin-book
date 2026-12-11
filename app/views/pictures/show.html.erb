@@ -1,0 +1,57 @@
+<%= @picture.title %>
+<br>
+<%= image_tag @picture.pic %>
+<br>
+<br>
+Likes: <%= @picture.likes.count %>
+<% if !current_user.likes.map(&:likable).include?(@picture)%>
+    <%= button_to "Like", picture_likes_path(@picture) %>
+<% else %>
+    <div>You Liked this Post!</div>
+<% end %>
+<% if current_user == @picture.creator %>
+    <%= link_to "Edit Picture", edit_picture_path(@picture) %>
+    <%= button_to "Delete Picture", picture_path(@picture), method: :delete %>
+<% end %>
+<br>
+Comments: 
+<br>
+<% @picture.comments.each do |comment| %>
+<div data-controller="comments" >
+---------------------------------------------------
+<br>
+    From: <%= comment.commenter.email %>
+    <br>
+     <%= comment.body %>
+     <br>
+     ---------------------------------------------------
+     <% if comment.commenter == current_user %>
+     <br>
+      <button data-action="click->comments#toggle">
+      Edit Comment
+    </button>
+    <%= button_to "Delete Comment", picture_comment_path(@picture, comment), method: :delete %>
+<% end %>
+
+<div data-comments-target="form" hidden >
+    <%= form_with model: [@picture, comment] do |form| %>
+        <h1>Edit your Comment: </h1>
+        <%= form.label :body, "Title:"%>
+        <br>
+        <%= form.text_field :body %>
+        <br>
+        <%= form.submit %>
+    <% end %>
+</div>
+</div>
+    <br>
+<% end %>
+<br>
+<%= form_with model: [ @picture, @newComment] do |form| %>
+    <%= form.label :body, "Comment:" %>
+    <br>
+    <%= form.text_area :body %>
+    <br>
+    <%= form.submit "Comment" %>
+<% end %>
+<%= link_to "Back", posts_path %>

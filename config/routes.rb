@@ -6,6 +6,10 @@ Rails.application.routes.draw do
     resources :likes, only: [ :create ]
     resources :comments
   end
+  resources :pictures do
+    resources :likes, only: [ :create ]
+    resources :comments
+  end
   resources :follow_requests do
     member do
       patch :accept

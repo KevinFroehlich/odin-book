@@ -1,14 +1,21 @@
 <h1>Your Posts:</h1>
-<% if !@posts.empty? %>
+<% if @posts_and_pictures.any? %>
     <div>
-        <% @posts.each do |post| %>
+        <% @posts_and_pictures.each do |post| %>
         <br>
-            Title:
-            <br>
-             <%= link_to "#{post.head}", post_path(post)  %>
-             <br>
-             <br>
-            __________________________________
+            <% if post.is_a?(Post) %>
+                Creator: <%= post.creator.email %>
+                <br>
+                <%= link_to "#{post.head}", post_path(post)  %>
+                <br>
+                __________________________________
+            <% elsif post.is_a?(Picture) %>
+                Creator: <%= post.creator.email %>
+                <br>
+                <%= link_to "#{post.title}", picture_path(post)%>
+                <br>
+                __________________________________
+            <% end %>
         <% end %>
     </div>
 <% else %>
@@ -16,30 +23,28 @@
 <% end %>
 
 <h1>Posts from people you follow: </h1>
-<% if !@followed_users_posts.empty? %>
-    <% @followed_users_posts.each do |post| %>
-    <br>
-        Created by: <%= post.creator.email %>
-        <br>
-        Title: <%= post.head %>
-        <br>
-        Content: <%= post.body %>
-        <br>
-        Likes: <%= post.likes.count %>
-        <br>
-        Comments: <% post.comments.each do |comment| %>
-                    Commenter: <%= comment.commenter.email %>
-                    Comment: <%= comment.body %>
-                    <br>
-                <% end %>
-
-        <br>
-        __________________________________
-        <br>
+<% if @followed_users_posts_and_pictures.any? %>
+    <% @followed_users_posts_and_pictures.each do |post| %>
+     <% if post.is_a?(Post) %>
+     <br>
+                Creator: <%= post.creator.email %>
+                <br>
+                <%= link_to "#{post.head}", post_path(post)  %>
+                <br>
+                __________________________________
+            <% elsif post.is_a?(Picture) %>
+            <br>
+                Creator: <%= post.creator.email %>
+                <br>
+                <%= link_to "#{post.title}", picture_path(post)%>
+                <br>
+                 __________________________________
+            <% end %>
     <% end %>
 <% else %>
     <div>People you follow haven't made any posts yet.</div>
     <br>
 <% end %>
+<br>
 
 <%= link_to "back", users_show_path(current_user) %>

@@ -15,4 +15,5 @@ Postal Code: <%= @profile.postal_code %>
 Email: <%= current_user.email %>
 <br>
 <%= link_to "Edit Profile", edit_profile_path(@profile)%>
+<%= button_to "delete Profile", profile_path(@profile), method: :delete %>
 <%= link_to "Back", users_show_path(current_user) %>

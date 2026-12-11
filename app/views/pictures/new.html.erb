@@ -1,0 +1,13 @@
+<h1>Create new Picture Post:</h1>
+<%= form_with model:@picture do |form| %>
+    <%= form.label :title%>:
+    <br>
+    <%= form.text_field :title %>
+    <br>
+    <%= form.label :pic, "Choose your Picture:" %>
+    <br>
+    <%= form.file_field :pic %>
+    <br>
+    <%= form.submit %>
+<% end %>
+<%= link_to "Back", users_show_path(current_user) %>

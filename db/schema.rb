@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_205845) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_211441) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,11 +45,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_205845) do
   create_table "comments", force: :cascade do |t|
     t.text "body"
     t.bigint "commenter_id", null: false
-    t.bigint "post_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "commentable_type"
+    t.bigint "commentable_id"
+    t.index ["commentable_type", "commentable_id"], name: "index_comments_on_commentable"
     t.index ["commenter_id"], name: "index_comments_on_commenter_id"
-    t.index ["post_id"], name: "index_comments_on_post_id"
   end
 
   create_table "follow_requests", force: :cascade do |t|
@@ -65,10 +66,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_205845) do
   create_table "likes", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "post_id", null: false
     t.bigint "liker_id", null: false
+    t.string "likable_type"
+    t.bigint "likable_id"
+    t.index ["likable_type", "likable_id"], name: "index_likes_on_likable"
     t.index ["liker_id"], name: "index_likes_on_liker_id"
-    t.index ["post_id"], name: "index_likes_on_post_id"
+  end
+
+  create_table "pictures", force: :cascade do |t|
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "creator_id", null: false
+    t.index ["creator_id"], name: "index_pictures_on_creator_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -109,12 +119,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_205845) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users", column: "commenter_id"
   add_foreign_key "follow_requests", "users", column: "followed_id"
   add_foreign_key "follow_requests", "users", column: "follower_id"
-  add_foreign_key "likes", "posts"
   add_foreign_key "likes", "users", column: "liker_id"
+  add_foreign_key "pictures", "users", column: "creator_id"
   add_foreign_key "posts", "users", column: "creator_id"
   add_foreign_key "profiles", "users"
 end

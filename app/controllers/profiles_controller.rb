@@ -29,6 +29,12 @@ class ProfilesController < ApplicationController
     end
   end
 
+  def destroy
+    @profile = current_user.profile
+    @profile.destroy!
+    redirect_to users_show_path(current_user)
+  end
+
   private
   def profile_params
     params.expect([ profile: [ :name, :country, :gender, :avatar, :postal_code ] ])
